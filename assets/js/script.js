@@ -278,20 +278,32 @@ if (form) {
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
 
-navigationLinks.forEach(link => {
-  link.addEventListener("click", () => {
-    const targetPage = link.textContent.trim().toLowerCase();
+const showPage = (targetPage, updateHash = true) => {
+  const activePage = document.querySelector(`[data-page="${targetPage}"]`);
+  if (!activePage) return;
 
-    // remove active from everything
-    pages.forEach(p => p.classList.remove("active"));
-    navigationLinks.forEach(l => l.classList.remove("active"));
+  // remove active from everything
+  pages.forEach(p => p.classList.remove("active"));
+  navigationLinks.forEach(l => l.classList.remove("active"));
 
-    // show the right page
-    const activePage = document.querySelector(`[data-page="${targetPage}"]`);
-    if (activePage) {
-      activePage.classList.add("active");
-      link.classList.add("active");
-      window.scrollTo(0, 0);
-    }
+  // show the right page and highlight its nav link
+  activePage.classList.add("active");
+  navigationLinks.forEach(l => {
+    if (l.textContent.trim().toLowerCase() === targetPage) l.classList.add("active");
   });
+
+  if (updateHash) history.replaceState(null, "", `#${targetPage}`);
+  window.scrollTo(0, 0);
+};
+
+navigationLinks.forEach(link => {
+  link.addEventListener("click", () => showPage(link.textContent.trim().toLowerCase()));
 });
+
+// in-page buttons that jump to another tab
+document.querySelectorAll("[data-nav-target]").forEach(btn => {
+  btn.addEventListener("click", () => showPage(btn.dataset.navTarget));
+});
+
+// deep links, e.g. /Portfolio/#publications
+if (location.hash) showPage(location.hash.slice(1).toLowerCase(), false);

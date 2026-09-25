@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 540" width="1180" height="540" font-family="Arial, Helvetica, sans-serif">
+  <title>Maize leaf disease detection: Vision Transformer vs CNN-based classifiers</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M1,1 L8,5 L1,9" fill="none" stroke="#d9772b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="540" fill="#ffffff"/>
+
+  <!-- input: diseased maize leaf -->
+  <rect x="30" y="120" width="290" height="290" rx="26" fill="#1f3a2b"/>
+  <path d="M62,392 C92,282 190,172 292,140 C272,242 172,352 62,392 Z" fill="#62a84c" stroke="#3f7a32" stroke-width="4"/>
+  <path d="M62,392 Q182,262 292,140" fill="none" stroke="#d4ecb8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M110,345 Q150,330 165,300 M150,305 Q190,290 205,255 M195,255 Q230,240 245,205" fill="none" stroke="#4c8c3b" stroke-width="2.5"/>
+  <!-- common rust pustules -->
+  <g fill="#b5541c">
+    <circle cx="118" cy="322" r="5"/><circle cx="132" cy="332" r="4"/><circle cx="140" cy="310" r="5"/>
+    <circle cx="160" cy="292" r="4"/><circle cx="150" cy="322" r="3.5"/><circle cx="172" cy="302" r="4"/>
+  </g>
+  <!-- gray leaf spot lesions -->
+  <g fill="#cfc6a6" stroke="#857a55" stroke-width="2">
+    <rect x="205" y="226" width="30" height="10" rx="3" transform="rotate(-42 220 231)"/>
+    <rect x="222" y="200" width="26" height="9" rx="3" transform="rotate(-42 235 204)"/>
+    <rect x="236" y="222" width="22" height="8" rx="3" transform="rotate(-42 247 226)"/>
+    <rect x="190" y="252" width="22" height="8" rx="3" transform="rotate(-42 201 256)"/>
+  </g>
+
+  <!-- fork arrows -->
+  <path d="M322,265 H380 M380,265 V150 Q380,125 405,125 H425 M380,265 V380 Q380,405 405,405 H425" fill="none" stroke="#d9772b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M425,125 H428" stroke="#d9772b" stroke-width="7" marker-end="url(#arrow)"/>
+  <path d="M425,405 H428" stroke="#d9772b" stroke-width="7" marker-end="url(#arrow)"/>
+
+  <!-- vision transformer: image patches -->
+  <g stroke="#c0622a" stroke-width="5" fill="#f3c66b">
+    <rect x="445" y="70" width="36" height="36" rx="4"/><rect x="487" y="70" width="36" height="36" rx="4"/><rect x="529" y="70" width="36" height="36" rx="4"/>
+    <rect x="445" y="112" width="36" height="36" rx="4"/><rect x="487" y="112" width="36" height="36" rx="4"/><rect x="529" y="112" width="36" height="36" rx="4"/>
+    <rect x="445" y="154" width="36" height="36" rx="4"/><rect x="487" y="154" width="36" height="36" rx="4"/><rect x="529" y="154" width="36" height="36" rx="4"/>
+  </g>
+  <text x="590" y="118" font-size="34" font-weight="700" fill="#27323a">VISION</text>
+  <text x="590" y="158" font-size="34" font-weight="700" fill="#27323a">TRANSFORMER</text>
+
+  <!-- cnn: small network -->
+  <g stroke="#4f9a4a" stroke-width="4">
+    <line x1="455" y1="360" x2="505" y2="335"/><line x1="455" y1="360" x2="505" y2="405"/>
+    <line x1="455" y1="430" x2="505" y2="405"/><line x1="455" y1="430" x2="505" y2="475"/>
+    <line x1="455" y1="360" x2="505" y2="475"/><line x1="455" y1="430" x2="505" y2="335"/>
+    <line x1="505" y1="335" x2="555" y2="370"/><line x1="505" y1="405" x2="555" y2="370"/>
+    <line x1="505" y1="405" x2="555" y2="440"/><line x1="505" y1="475" x2="555" y2="440"/>
+    <line x1="505" y1="335" x2="555" y2="440"/><line x1="505" y1="475" x2="555" y2="370"/>
+  </g>
+  <g fill="#c8ee9f" stroke="#4f9a4a" stroke-width="4">
+    <circle cx="455" cy="360" r="14"/><circle cx="455" cy="430" r="14"/>
+    <circle cx="505" cy="335" r="14"/><circle cx="505" cy="405" r="14"/><circle cx="505" cy="475" r="14"/>
+    <circle cx="555" cy="370" r="14"/><circle cx="555" cy="440" r="14"/>
+  </g>
+  <text x="590" y="398" font-size="34" font-weight="700" fill="#27323a">CNN-BASED</text>
+  <text x="590" y="438" font-size="34" font-weight="700" fill="#27323a">CLASSIFIERS</text>
+
+  <!-- converge to output -->
+  <path d="M875,135 H905 Q930,135 930,160 V380 Q930,405 905,405 H875 M930,270 H958" fill="none" stroke="#d9772b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+
+  <!-- output -->
+  <rect x="975" y="185" width="185" height="170" rx="22" fill="#3d9a8b"/>
+  <text x="1067" y="258" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle">DISEASE</text>
+  <text x="1067" y="298" font-size="31" font-weight="700" fill="#ffffff" text-anchor="middle">CLASS</text>
+  <text x="1067" y="392" font-size="19" font-weight="700" fill="#5d6b73" text-anchor="middle">Comparative</text>
+  <text x="1067" y="416" font-size="19" font-weight="700" fill="#5d6b73" text-anchor="middle">Analysis</text>
+</svg>
